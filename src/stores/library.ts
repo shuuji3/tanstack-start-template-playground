@@ -1,19 +1,24 @@
 import { create } from "zustand";
+import type { CalilLibrary } from "../types/calil";
 
 interface LibraryState {
-  selectedLibraryId: string | null;
+  libraries: CalilLibrary[];
+  selectedLibrary: CalilLibrary | null;
   isLoading: boolean;
   error: string | null;
-  setSelectedLibrary: (id: string | null) => void;
+  setLibraries: (libraries: CalilLibrary[]) => void;
+  setSelectedLibrary: (library: CalilLibrary | null) => void;
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
 }
 
 export const useLibraryStore = create<LibraryState>((set) => ({
-  selectedLibraryId: null,
+  libraries: [],
+  selectedLibrary: null,
   isLoading: false,
   error: null,
-  setSelectedLibrary: (id) => set({ selectedLibraryId: id }),
+  setLibraries: (libraries) => set({ libraries }),
+  setSelectedLibrary: (library) => set({ selectedLibrary: library }),
   setLoading: (loading) => set({ isLoading: loading }),
   setError: (error) => set({ error }),
 }));

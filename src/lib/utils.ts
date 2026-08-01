@@ -1,3 +1,4 @@
-export function cn(...inputs: (string | false | null | undefined)[]) {
-  return inputs.filter(Boolean).join(" ");
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function cn(...inputs: any[]) {
+  return inputs.flat().filter(Boolean).join(" ");
 }
